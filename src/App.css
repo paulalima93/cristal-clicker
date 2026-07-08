@@ -1,0 +1,111 @@
+.clicker-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.clicker-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 900px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .clicker-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.painel {
+  background-color: #1e293b;
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid #334155;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Área de Mineração */
+.placar {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #38bdf8;
+  margin: 10px 0;
+}
+
+.subtitulo { color: #94a3b8; margin-bottom: 30px; }
+
+.botao-minerar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s;
+  padding: 20px;
+}
+
+.botao-minerar:active { transform: scale(0.90); }
+
+.diamante {
+  font-size: 8rem;
+  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.5));
+}
+
+/* Área da Lojinha */
+.titulo-loja {
+  margin-top: 0;
+  border-bottom: 2px solid #334155;
+  padding-bottom: 15px;
+  color: #fbbf24;
+}
+
+.lista-loja {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  /* Permite rolar a loja se tiver muitos itens */
+  max-height: 500px; 
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Estilizando a barra de rolagem da loja */
+.lista-loja::-webkit-scrollbar { width: 8px; }
+.lista-loja::-webkit-scrollbar-track { background: #0f172a; border-radius: 4px; }
+.lista-loja::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+.item-loja {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0f172a;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #475569;
+}
+
+.info-item { text-align: left; }
+.nome-item { font-weight: bold; font-size: 1.1rem; margin: 0 0 5px 0; }
+.descricao-item { color: #94a3b8; font-size: 0.85rem; margin: 0; }
+.quantidade-item { color: #22c55e; font-weight: bold; margin-top: 5px; font-size: 0.85rem;}
+
+.botao-comprar {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  min-width: 120px;
+}
+
+.botao-comprar:hover { background-color: #1d4ed8; }
+.botao-comprar:disabled { background-color: #475569; color: #94a3b8; cursor: not-allowed; }
